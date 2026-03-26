@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Modern Glass UI Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  font-family: 'Poppins', sans-serif;
+  color: white;
+}
+
+.glass {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.btn-custom {
+  border-radius: 30px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">
+    <i class="bi bi-stars"></i> Modern UI Design
+  </h2>
+
+  <!-- Info Cards -->
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="glass text-center">
+        <i class="bi bi-people-fill fs-2"></i>
+        <h5>Students</h5>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="glass text-center">
+        <i class="bi bi-journal-bookmark-fill fs-2"></i>
+        <h5>Subjects</h5>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="glass text-center">
+        <i class="bi bi-award-fill fs-2"></i>
+        <h5>Achievements</h5>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Section -->
+  <div class="glass mt-4 text-center">
+    <img src="https://via.placeholder.com/500x250" class="img-fluid rounded">
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="mt-4 text-center">
+    <button class="btn btn-success btn-custom" data-bs-toggle="modal" data-bs-target="#successModal">
+      <i class="bi bi-check2-circle"></i> Confirm Action
+    </button>
+
+    <button class="btn btn-warning btn-custom" onclick="showToast()">
+      <i class="bi bi-bell-fill"></i> Show Alert
+    </button>
+
+    <button class="btn btn-info btn-custom" data-bs-toggle="collapse" data-bs-target="#moreInfo">
+      <i class="bi bi-chevron-down"></i> More Info
+    </button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="successModal">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-body">
+          <h3 class="text-success">✔ Success!</h3>
+          <p>Your process completed successfully.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapse -->
+  <div id="moreInfo" class="collapse mt-3">
+    <div class="card card-body">
+      This is additional hidden information displayed beautifully.
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-danger border-0">
+      <div class="d-flex">
+        <div class="toast-body">
+          ❌ Error occurred! Try again.
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showToast() {
+  var toast = new bootstrap.Toast(document.getElementById('liveToast'));
+  toast.show();
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
